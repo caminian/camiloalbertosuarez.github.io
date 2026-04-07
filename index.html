@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camilo Suarez — Full-Stack Web Developer</title>
+  <meta name="description" content="Full-stack WordPress & Shopify developer. Custom themes, plugins, and e-commerce solutions built for performance, security, and conversions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0C0C0E;
+      --surface: #141416;
+      --surface-hover: #1A1A1E;
+      --border: #2A2A2E;
+      --text: #E8E6E3;
+      --text-muted: #8A8A8E;
+      --accent: #C8FF73;
+      --accent-dim: rgba(200, 255, 115, 0.08);
+      --accent-mid: rgba(200, 255, 115, 0.15);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.25rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(12, 12, 14, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo {
+      font-family: var(--serif); font-size: 1.35rem;
+      color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+    }
+    nav .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.3s;
+    }
+    nav ul a:hover { color: var(--accent); }
+
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 2rem 4rem; max-width: 1100px; margin: 0 auto; position: relative;
+    }
+    .hero-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.1;
+      font-weight: 400; letter-spacing: -0.03em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      font-size: 1.15rem; color: var(--text-muted); max-width: 620px;
+      line-height: 1.7; opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.8rem;
+      border-radius: 50px; font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      transition: all 0.3s; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,255,115,0.25); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-grid {
+      position: absolute; right: -5%; top: 50%; transform: translateY(-50%);
+      width: 340px; height: 340px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,255,115,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .section-subtitle { color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin-bottom: 3.5rem; }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin-bottom: 4rem; padding: 2.5rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    }
+    .stat { text-align: center; padding: 1rem; }
+    .stat-number { font-family: var(--serif); font-size: 2.8rem; color: var(--accent); line-height: 1; margin-bottom: 0.4rem; }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 2rem; transition: all 0.35s; position: relative; overflow: hidden;
+    }
+    .skill-card:hover { border-color: rgba(200,255,115,0.3); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: opacity 0.35s;
+    }
+    .skill-card:hover::before { opacity: 1; }
+    .skill-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--accent-dim);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      margin-bottom: 1.25rem; color: var(--accent);
+    }
+    .skill-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.65rem; }
+    .skill-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+    .skill-tag {
+      font-size: 0.72rem; padding: 0.3rem 0.7rem; border-radius: 50px;
+      background: var(--accent-dim); color: var(--accent); font-weight: 500; letter-spacing: 0.02em;
+    }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; transition: all 0.35s;
+    }
+    .project-card:hover { border-color: rgba(200,255,115,0.3); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .project-preview { height: 200px; position: relative; overflow: hidden; }
+    .project-preview-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .pp-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+    .pp-2 { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%); }
+    .pp-3 { background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%); }
+    .pp-4 { background: linear-gradient(135deg, #14213d 0%, #1d3557 50%, #457b9d 100%); }
+    .pp-5 { background: linear-gradient(135deg, #2b2d42 0%, #3a3d5c 50%, #8d99ae 100%); }
+    .pp-6 { background: linear-gradient(135deg, #1b1b2f 0%, #162447 50%, #1f4068 100%); }
+    .project-type-badge {
+      position: absolute; top: 1rem; left: 1rem; font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.75rem;
+      border-radius: 50px; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+      color: var(--accent); border: 1px solid rgba(200,255,115,0.2);
+    }
+    .project-info { padding: 1.5rem; }
+    .project-info h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .project-info p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+    .project-highlights {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;
+      padding-top: 0.75rem; border-top: 1px solid var(--border);
+    }
+    .project-highlight { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; }
+    .project-highlight .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+
+    .build-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border); border-radius: 16px; overflow: hidden; margin-top: 3rem;
+    }
+    .build-item { background: var(--surface); padding: 2rem; text-align: center; transition: all 0.3s; }
+    .build-item:hover { background: var(--surface-hover); }
+    .build-item .build-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+    .build-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .build-item p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .process-step {
+      text-align: center; padding: 2rem 1.5rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; transition: all 0.3s;
+    }
+    .process-step:hover { border-color: rgba(200,255,115,0.2); }
+    .process-number { font-family: var(--serif); font-size: 2.2rem; color: var(--accent); margin-bottom: 0.75rem; opacity: 0.6; }
+    .process-step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .process-step p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    .marquee-section {
+      overflow: hidden; padding: 2.5rem 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .marquee-track { display: flex; gap: 3rem; animation: marquee 30s linear infinite; width: max-content; }
+    .marquee-item {
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-muted); white-space: nowrap; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .marquee-item .m-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.5; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    #contact { background: var(--surface); border-top: 1px solid var(--border); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .contact-info h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 1rem; }
+    .contact-info h2 em { color: var(--accent); font-style: italic; }
+    .contact-info p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.75rem; color: var(--text);
+      text-decoration: none; font-size: 0.95rem; transition: color 0.3s;
+    }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--accent-dim);
+      display: flex; align-items: center; justify-content: center; color: var(--accent);
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-details {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;
+    }
+    .contact-details h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .detail-row {
+      display: flex; justify-content: space-between; padding: 1rem 0;
+      border-bottom: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: var(--text-muted); }
+    .detail-value { font-weight: 500; text-align: right; }
+    .detail-value .accent-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); margin-right: 0.5rem;
+    }
+
+    footer { padding: 2rem; text-align: center; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stats-row { padding: 1.5rem; }
+      .stat-number { font-size: 2.2rem; }
+      .build-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) { .build-grid { grid-template-columns: 1fr; } }
+    .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+    @media (max-width: 768px) { .nav-toggle { display: block; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">camilo<span>.</span></a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.querySelector('nav ul').style.display=document.querySelector('nav ul').style.display==='flex'?'none':'flex'">&#9776;</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <p class="hero-label">Full-Stack Web Developer &bull; WordPress &bull; Shopify</p>
+    <h1>Custom themes, plugins<br>&amp; stores built to <em>perform</em></h1>
+    <p class="hero-desc">5+ years building tailored WordPress themes, custom plugins, Shopify storefronts, and frontend applications with Vue and Angular — from architecture to deployment. Agency-tested across industries like car rental, weddings, and e-commerce.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch &#8594;</a>
+      <a href="#projects" class="btn btn-outline">View Work</a>
+    </div>
+  </section>
+
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="m-dot"></span>WordPress</span>
+      <span class="marquee-item"><span class="m-dot"></span>ACF Pro</span>
+      <span class="marquee-item"><span class="m-dot"></span>Custom Themes</span>
+      <span class="marquee-item"><span class="m-dot"></span>Custom Plugins</span>
+      <span class="marquee-item"><span class="m-dot"></span>Elementor Pro</span>
+      <span class="marquee-item"><span class="m-dot"></span>Divi</span>
+      <span class="marquee-item"><span class="m-dot"></span>Shopify Liquid</span>
+      <span class="marquee-item"><span class="m-dot"></span>Vue.js</span>
+      <span class="marquee-item"><span class="m-dot"></span>Angular</span>
+      <span class="marquee-item"><span class="m-dot"></span>REST APIs</span>
+      <span class="marquee-item"><span class="m-dot"></span>PHP</span>
+      <span class="marquee-item"><span class="m-dot"></span>JavaScript</span>
+      <span class="marquee-item"><span class="m-dot"></span>HTML5 / CSS3</span>
+      <span class="marquee-item"><span class="m-dot"></span>SEO</span>
+      <span class="marquee-item"><span class="m-dot"></span>GA4 / GTM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Security</span>
+      <span class="marquee-item"><span class="m-dot"></span>WordPress</span>
+      <span class="marquee-item"><span class="m-dot"></span>ACF Pro</span>
+      <span class="marquee-item"><span class="m-dot"></span>Custom Themes</span>
+      <span class="marquee-item"><span class="m-dot"></span>Custom Plugins</span>
+      <span class="marquee-item"><span class="m-dot"></span>Elementor Pro</span>
+      <span class="marquee-item"><span class="m-dot"></span>Divi</span>
+      <span class="marquee-item"><span class="m-dot"></span>Shopify Liquid</span>
+      <span class="marquee-item"><span class="m-dot"></span>Vue.js</span>
+      <span class="marquee-item"><span class="m-dot"></span>Angular</span>
+      <span class="marquee-item"><span class="m-dot"></span>REST APIs</span>
+      <span class="marquee-item"><span class="m-dot"></span>PHP</span>
+      <span class="marquee-item"><span class="m-dot"></span>JavaScript</span>
+      <span class="marquee-item"><span class="m-dot"></span>HTML5 / CSS3</span>
+      <span class="marquee-item"><span class="m-dot"></span>SEO</span>
+      <span class="marquee-item"><span class="m-dot"></span>GA4 / GTM</span>
+      <span class="marquee-item"><span class="m-dot"></span>Security</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="stats-row reveal">
+        <div class="stat"><div class="stat-number">5+</div><div class="stat-label">Years of Experience</div></div>
+        <div class="stat"><div class="stat-number">50+</div><div class="stat-label">Projects Delivered</div></div>
+        <div class="stat"><div class="stat-number">10+</div><div class="stat-label">Custom Plugins Built</div></div>
+        <div class="stat"><div class="stat-number">3</div><div class="stat-label">Frontend Frameworks</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <p class="section-label reveal">Technical Expertise</p>
+      <h2 class="section-title reveal">End-to-end development,<br>front to back</h2>
+      <p class="section-subtitle reveal">I don't just build pages — I build complete systems: custom themes, tailored plugins, API integrations, and optimized storefronts.</p>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">&#9881;</div>
+          <h3>WordPress — Themes &amp; Plugins</h3>
+          <p>Custom themes and plugins built from scratch for each client's business logic. ACF-powered content management, security hardening, responsive design, and performance optimization. Clients manage content intuitively without touching code.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Custom Themes</span><span class="skill-tag">Custom Plugins</span><span class="skill-tag">ACF Pro</span>
+            <span class="skill-tag">Elementor Pro</span><span class="skill-tag">Divi</span><span class="skill-tag">PHP</span><span class="skill-tag">Security</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">&#128722;</div>
+          <h3>Shopify — Liquid &amp; Custom Sections</h3>
+          <p>Custom Shopify development using Liquid and JSON schemas. Fully bespoke sections and templates tailored to each store — responsive, SEO-optimized, and designed for conversions.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Liquid</span><span class="skill-tag">JSON Schemas</span><span class="skill-tag">Custom Sections</span>
+            <span class="skill-tag">Theme Dev</span><span class="skill-tag">Responsive</span><span class="skill-tag">SEO</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">&#9889;</div>
+          <h3>Frontend Frameworks &amp; APIs</h3>
+          <p>Frontend applications with Vue.js and Angular, plus custom REST APIs to connect different systems. Complex integrations and interactive, data-driven experiences.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Vue.js</span><span class="skill-tag">Angular</span><span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">JavaScript</span><span class="skill-tag">System Integration</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">&#128200;</div>
+          <h3>SEO &amp; Performance</h3>
+          <p>On-page SEO baked into every build: meta tags, heading structure, internal linking, schema markup, and Core Web Vitals optimization using Lighthouse, Screaming Frog, and Ahrefs.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Yoast</span><span class="skill-tag">Rank Math</span><span class="skill-tag">Lighthouse</span>
+            <span class="skill-tag">Screaming Frog</span><span class="skill-tag">Core Web Vitals</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">&#128202;</div>
+          <h3>Analytics &amp; Tracking</h3>
+          <p>GA4 and Google Tag Manager setup with custom event tracking for form submissions, button clicks, and conversions. Data validation with debug tools before production.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">GA4</span><span class="skill-tag">GTM</span><span class="skill-tag">Event Tracking</span><span class="skill-tag">Conversions</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">&#129302;</div>
+          <h3>AI-Augmented Development</h3>
+          <p>AI tools integrated across the entire lifecycle — coding, debugging, documentation, security audits, and deployment. Faster delivery without compromising quality.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">ChatGPT</span><span class="skill-tag">GitHub Copilot</span><span class="skill-tag">AI DevOps</span><span class="skill-tag">AI Security</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <p class="section-label reveal">Industries &amp; Verticals</p>
+      <h2 class="section-title reveal">Built for real businesses</h2>
+      <p class="section-subtitle reveal">Every project is a custom solution designed around the client's industry, audience, and goals.</p>
+      <div class="build-grid reveal">
+        <div class="build-item"><div class="build-emoji">&#128663;</div><h4>Car Rental</h4><p>Booking systems, fleet management, availability calendars</p></div>
+        <div class="build-item"><div class="build-emoji">&#128141;</div><h4>Weddings</h4><p>Event pages, RSVP systems, vendor directories, galleries</p></div>
+        <div class="build-item"><div class="build-emoji">&#128722;</div><h4>E-Commerce</h4><p>Custom stores, product catalogs, checkout optimization</p></div>
+        <div class="build-item"><div class="build-emoji">&#127970;</div><h4>Corporate</h4><p>Company websites, landing pages, lead generation funnels</p></div>
+        <div class="build-item"><div class="build-emoji">&#128218;</div><h4>Blogs &amp; Content</h4><p>SEO-driven content hubs, custom post types, taxonomies</p></div>
+        <div class="build-item"><div class="build-emoji">&#128202;</div><h4>Dashboards</h4><p>Admin panels, reporting tools, data visualization interfaces</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <p class="section-label reveal">Selected Work</p>
+      <h2 class="section-title reveal">Projects across industries</h2>
+      <p class="section-subtitle reveal">Due to NDA agreements, client details are anonymized. I'm happy to walk through contributions, architecture decisions, and CMS dashboards during a live call.</p>
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <div class="project-preview"><div class="project-preview-bg pp-1">&#128663;</div><span class="project-type-badge">WordPress &bull; Custom Plugin</span></div>
+          <div class="project-info">
+            <h3>Car Rental Booking Platform</h3>
+            <p>Custom WordPress theme with a bespoke booking plugin. ACF-powered fleet management, real-time availability calendar, and automated confirmation emails. Intuitive admin panel for vehicles, pricing, and reservations.</p>
+            <div class="project-highlights">
+              <span class="project-highlight"><span class="dot"></span>Custom Plugin</span>
+              <span class="project-highlight"><span class="dot"></span>ACF</span>
+              <span class="project-highlight"><span class="dot"></span>Booking Logic</span>
+              <span class="project-highlight"><span class="dot"></span>Security</span>
+            </div>
+            <div class="skill-tags"><span class="skill-tag">PHP</span><span class="skill-tag">ACF Pro</span><span class="skill-tag">Custom Plugin</span><span class="skill-tag">REST API</span></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-preview"><div class="project-preview-bg pp-2">&#128141;</div><span class="project-type-badge">WordPress &bull; Custom Theme</span></div>
+          <div class="project-info">
+            <h3>Wedding Planning &amp; Events Platform</h3>
+            <p>Fully custom WordPress theme with RSVP management, vendor directory with filtering, photo galleries, and event timeline builder — all managed through ACF with an intuitive backend.</p>
+            <div class="project-highlights">
+              <span class="project-highlight"><span class="dot"></span>Custom Theme</span>
+              <span class="project-highlight"><span class="dot"></span>RSVP System</span>
+              <span class="project-highlight"><span class="dot"></span>SEO</span>
+              <span class="project-highlight"><span class="dot"></span>Responsive</span>
+            </div>
+            <div class="skill-tags"><span class="skill-tag">Custom Theme</span><span class="skill-tag">ACF Pro</span><span class="skill-tag">Elementor</span><span class="skill-tag">SEO</span></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-preview"><div class="project-preview-bg pp-3">&#128090;</div><span class="project-type-badge">Shopify &bull; Liquid</span></div>
+          <div class="project-info">
+            <h3>Fashion E-Commerce Store</h3>
+            <p>Custom Shopify storefront with Liquid and JSON section schemas. Bespoke collection layouts, dynamic product filtering, and custom sections to the client's exact specifications. Fully responsive and SEO-optimized.</p>
+            <div class="project-highlights">
+              <span class="project-highlight"><span class="dot"></span>Custom Sections</span>
+              <span class="project-highlight"><span class="dot"></span>Liquid</span>
+              <span class="project-highlight"><span class="dot"></span>Responsive</span>
+              <span class="project-highlight"><span class="dot"></span>Optimized</span>
+            </div>
+            <div class="skill-tags"><span class="skill-tag">Liquid</span><span class="skill-tag">JSON</span><span class="skill-tag">Custom Sections</span><span class="skill-tag">SEO</span></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-preview"><div class="project-preview-bg pp-4">&#128640;</div><span class="project-type-badge">Vue.js &bull; API Integration</span></div>
+          <div class="project-info">
+            <h3>SaaS Dashboard &amp; API Integration</h3>
+            <p>Vue.js frontend connected to custom REST APIs for cross-system data synchronization. Interactive dashboards, real-time data visualization, and role-based access control.</p>
+            <div class="project-highlights">
+              <span class="project-highlight"><span class="dot"></span>Vue.js</span>
+              <span class="project-highlight"><span class="dot"></span>REST API</span>
+              <span class="project-highlight"><span class="dot"></span>Auth</span>
+              <span class="project-highlight"><span class="dot"></span>Real-time Data</span>
+            </div>
+            <div class="skill-tags"><span class="skill-tag">Vue.js</span><span class="skill-tag">REST API</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Dashboard</span></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-preview"><div class="project-preview-bg pp-5">&#128176;</div><span class="project-type-badge">WordPress &bull; Landing Pages</span></div>
+          <div class="project-info">
+            <h3>Lead Generation Campaign Sites</h3>
+            <p>Conversion-focused landing pages with Divi and Elementor Pro. GTM event tracking, A/B tested CTAs, and optimized for 95+ Lighthouse scores across all metrics.</p>
+            <div class="project-highlights">
+              <span class="project-highlight"><span class="dot"></span>Divi</span>
+              <span class="project-highlight"><span class="dot"></span>Elementor</span>
+              <span class="project-highlight"><span class="dot"></span>GTM</span>
+              <span class="project-highlight"><span class="dot"></span>95+ Lighthouse</span>
+            </div>
+            <div class="skill-tags"><span class="skill-tag">Divi</span><span class="skill-tag">Elementor Pro</span><span class="skill-tag">GTM</span><span class="skill-tag">CRO</span></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-preview"><div class="project-preview-bg pp-6">&#128274;</div><span class="project-type-badge">Angular &bull; Full Stack</span></div>
+          <div class="project-info">
+            <h3>Multi-System Integration Platform</h3>
+            <p>Angular frontend with custom API layer connecting multiple third-party services. Secure authentication, data mapping between systems, and automated workflows.</p>
+            <div class="project-highlights">
+              <span class="project-highlight"><span class="dot"></span>Angular</span>
+              <span class="project-highlight"><span class="dot"></span>Custom APIs</span>
+              <span class="project-highlight"><span class="dot"></span>Security</span>
+              <span class="project-highlight"><span class="dot"></span>Automation</span>
+            </div>
+            <div class="skill-tags"><span class="skill-tag">Angular</span><span class="skill-tag">REST API</span><span class="skill-tag">Auth</span><span class="skill-tag">Integration</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <p class="section-label reveal">How I Work</p>
+      <h2 class="section-title reveal">From brief to production</h2>
+      <p class="section-subtitle reveal">A battle-tested process refined through 5 years of agency work and dozens of client projects.</p>
+      <div class="process-steps">
+        <div class="process-step reveal"><div class="process-number">01</div><h3>Analyze &amp; Plan</h3><p>Review briefs, wireframes, and design systems. Map architecture, data structure, and plugin/API requirements.</p></div>
+        <div class="process-step reveal"><div class="process-number">02</div><h3>Build Custom</h3><p>Develop custom themes, plugins, or frontend apps. Clean code, intuitive admin interfaces, responsive layouts.</p></div>
+        <div class="process-step reveal"><div class="process-number">03</div><h3>Optimize &amp; Secure</h3><p>Performance audits, SEO config, security hardening, analytics setup, event tracking validation.</p></div>
+        <div class="process-step reveal"><div class="process-number">04</div><h3>QA &amp; Deploy</h3><p>Cross-browser/device testing, stakeholder review, deployment, and post-launch monitoring with AI-assisted workflows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Let's build something <em>custom</em></h2>
+          <p>Open to full-time remote opportunities. Based in Colombia, fully available during EST hours. I specialize in custom WordPress and Shopify solutions, and bring frontend framework experience (Vue, Angular) and API development to the table.</p>
+          <div class="contact-links">
+            <a href="mailto:camiloalsuarez@gmail.com" class="contact-link"><span class="contact-link-icon">&#9993;</span><span>camiloalsuarez@gmail.com</span></a>
+            <a href="https://www.linkedin.com/in/camiloalbertosuarez/" target="_blank" class="contact-link"><span class="contact-link-icon">in</span><span>linkedin.com/in/camiloalbertosuarez</span></a>
+          </div>
+        </div>
+        <div class="contact-details">
+          <h3>Quick Facts</h3>
+          <div class="detail-row"><span class="detail-label">Location</span><span class="detail-value">Colombia</span></div>
+          <div class="detail-row"><span class="detail-label">Timezone</span><span class="detail-value">EST (9 AM – 5 PM)</span></div>
+          <div class="detail-row"><span class="detail-label">Availability</span><span class="detail-value"><span class="accent-dot"></span>Available Now</span></div>
+          <div class="detail-row"><span class="detail-label">English</span><span class="detail-value">C1 — Professional</span></div>
+          <div class="detail-row"><span class="detail-label">Contract</span><span class="detail-value">Independent Contractor</span></div>
+          <div class="detail-row"><span class="detail-label">Stack</span><span class="detail-value">WP · Shopify · Vue · Angular</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 Camilo Suarez. Custom-built with clean code.</p></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
